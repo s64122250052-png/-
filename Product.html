@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Product2 - Smoothie &amp; Others</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="Product_cleaned.css" rel="stylesheet" />
+         <link href="sidebar.css" rel="stylesheet" />
+        <script src="firebase.js" type="module"></script>
+        <script src="firebase-auth-modal.js" type="module"></script>
+</head>
+
+<body class="bg-gray-100">
+        <!-- 🌟 Top Bar -->
+        <header class="top-bar" id="top-bar">
+                <h1 class="top-bar-title logo-text">Le Poney</h1>
+                   </div>
+    <button id="menu-btn" class="menu-button" aria-label="เปิดเมนู">☰</button>
+  </header>
+
+  <!-- หน้าคอนเทนต์ทดสอบ -->
+  <main class="page-dummy">เนื้อหาเพจ</main>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <strong class="text-gray-700">Menu</strong>
+      <button class="close-button" id="close-btn">×</button>
+    </div>
+
+   <nav class="sidebar-nav">
+  <!-- Home -->
+   <a href="Home.html" class="nav-link">
+    <span class="i"></span><span data-translate="home">หน้าแรก</span><span></span>
+  </a>
+
+  <!-- Products (Dropdown) -->
+  <div class="dropdown">
+    <button class="dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false">
+      <span class="i"></span>
+      <span data-translate="products">สินค้า</span>
+      <span class="arrow">▾</span>
+    </button>
+    <div class="dropdown-content" role="menu">
+      <a href="Product.html" class="dropdown-link" role="menuitem">
+        <span class="i"></span><span data-translate="bakerydessert">เบเกอรี่ & ของหวาน</span>
+      </a>
+      <a href="Product2.html" class="dropdown-link" role="menuitem">
+        <span class="i"></span><span data-translate="smoothieothers">สมูทตี้ & อื่น ๆ</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Cart -->
+  <a href="Cart.html" class="nav-link" id="cart-menu">
+    <span class="i"></span>
+    <span data-translate="cart">ตะกร้า</span>
+    <span id="cart-count">(0)</span>
+  </a>
+
+  <!-- Order History (ซ่อนอยู่แต่คงโครง 3 คอลัมน์) -->
+  <a href="OrderHistory.html" id="order-history-link" class="nav-link hidden">
+    <span class="i"></span>
+    <span data-translate="orderhistory">ประวัติการสั่งซื้อ</span>
+    <span></span>
+  </a>
+
+  <!-- Delivery -->
+  <a href="Delivery.html" class="nav-link">
+    <span class="i"></span><span data-translate="delivery">จัดส่ง</span><span></span>
+  </a>
+
+  <!-- Events -->
+  <a href="Event.html" class="nav-link">
+    <span class="i"></span><span data-translate="events">กิจกรรม</span><span></span>
+  </a>
+
+  <!-- Login -->
+  <a id="login-btn" class="nav-link cursor-pointer">
+    <span class="i"></span><span data-translate="login">เข้าสู่ระบบ</span><span></span>
+  </a>
+  <a id="logout-btn" class="nav-link cursor-pointer hidden">
+    <span class="i"></span><span data-translate="logout">ออกจากระบบ</span><span></span>
+  </a>
+</nav>
+
+
+  </aside>
+
+        <!-- 🔐 Login Modal -->
+        <!-- 🔒 Login Modal -->
+<!-- 🔒 Login Modal -->
+<div id="login-modal" class="modal hidden">
+  <div class="modal-content">
+    <button id="close-login-modal" class="close-modal">×</button>
+    <h2 class="modal-title text-pink-500">🔑 Login</h2>
+
+    <div class="modal-body">
+      <label for="login-email" class="input-label">📧 Email</label>
+      <input id="login-email" type="email" class="modal-input" placeholder="example@email.com">
+
+      <label for="login-password" class="input-label">🔒 Password</label>
+      <input id="login-password" type="password" class="modal-input" placeholder="Enter your password">
+
+      <p id="reset-password-link" class="link-text">🔁 Forgot password?</p>
+
+      <button id="submit-login" class="modal-button bg-pink-500 hover:bg-pink-600">Login</button>
+
+      <div class="divider">or</div>
+
+      <button id="google-login-btn" class="modal-button bg-white border flex items-center justify-center gap-2 hover:shadow-lg">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
+        Login with Google
+      </button>
+
+      <p class="text-sm mt-4 text-gray-600 text-center">
+        Don’t have an account?
+        <span id="openRegister" class="link-text text-pink-500">Register</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 📝 Register Modal -->
+<div id="register-modal" class="modal hidden">
+  <div class="modal-content">
+    <button id="close-register-modal" class="close-modal">×</button>
+    <h2 class="modal-title text-green-500">📝 Register</h2>
+
+    <div class="modal-body">
+      <label for="register-firstname" class="input-label">🧑 First Name</label>
+      <input id="register-firstname" type="text" class="modal-input" placeholder="First name">
+
+      <label for="register-lastname" class="input-label">👨‍👩‍👧 Last Name</label>
+      <input id="register-lastname" type="text" class="modal-input" placeholder="Last name">
+
+      <label for="register-username" class="input-label">👤 Username</label>
+      <input id="register-username" type="text" class="modal-input" placeholder="Unique username">
+
+      <label for="register-phone" class="input-label">📞 Phone</label>
+      <input id="register-phone" type="tel" class="modal-input" placeholder="0812345678">
+
+      <label for="register-email" class="input-label">📧 Email</label>
+      <input id="register-email" type="email" class="modal-input" placeholder="example@email.com">
+
+      <label for="register-password" class="input-label">🔒 Password</label>
+      <input id="register-password" type="password" class="modal-input" placeholder="Create password">
+
+      <button id="submit-register" class="modal-button bg-green-500 hover:bg-green-600">Register</button>
+
+      <p class="text-sm mt-4 text-gray-600 text-center">
+        Already have an account?
+        <span id="backToLogin" class="link-text text-green-500">Back to login</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+        <!-- 🌟 Real-Time Product Display -->
+        <main class="container">
+                <section class="activities">
+                        <section class="product-section">
+                                <h2 class="text-2xl font-bold mb-4 text-center">🥤 Menu &amp; Other Menu</h2>
+                                <div class="product-grid" id="product-list"></div>
+                        </section>
+                </section>
+        </main>
+        <script src="script.js"></script>
+        <script src="sidebar.js"></script>
+        <script src="firebase-auth-modal.js" type="module"></script>
+        <script src="redirect-to-admin.js" type="module"></script>
+        <script src="product-bakery.js" type="module"></script>
+        <!-- You may change to product-smoothie.js if appropriate -->
+        <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+                <button class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-blue-500 text-white text-2xl shadow-lg hover:scale-110 transition"
+                        id="lang-toggle">🇺🇸</button>
+        </div>
+<!-- วางก่อนปิด </body> -->
+<script src="auth-gate.js" type="module"></script>
+
+        <script src="lang-switcher.js"></script>
+</body>
+
+</html>

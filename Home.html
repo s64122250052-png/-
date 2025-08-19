@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Le Poney</title>
+  <link rel="icon" type="image/png" href="S__131055784-Photoroom.png" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <!-- 🔗 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 🎨 Page CSS -->
+  <link href="home.css" rel="stylesheet" />
+  
+  <!-- 🎨 Sidebar CSS (แยกออก) -->
+  <!-- 🔐 Firebase and Auth System -->
+  <script src="firebase.js" type="module"></script>
+  <script src="firebase-auth-modal.js" type="module"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+  <!-- 🔝 Top Bar -->
+  <header id="top-bar" class="flex items-center justify-between bg-pink-500 text-white px-6 py-4 mb-6 shadow-md">
+    <div class="flex items-center gap-3">
+      <a href="Home.html" class="flex items-center">
+        <h1 class="top-bar-title logo-text">Le Poney</h1>
+      </a>
+    </div>
+    <button id="menu-btn" class="menu-button" aria-label="Open menu">☰</button>
+  </header>
+
+  <!-- 1) Slider Section -->
+<!-- 1) Slider Section -->
+<div id="myCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <img src="resized_image_1920x1080-fotor-20250818296.png" class="d-block w-100" alt="First slide">
+      <div class="container">
+        <div class="carousel-caption text-start">
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="image-fotor-2025081822345.png" class="d-block w-100" alt="Second slide">
+      <div class="container">
+        <div class="carousel-caption">
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <img src="รูป1 (1).png" class="d-block w-100" alt="Third slide">
+      <div class="container">
+        <div class="carousel-caption text-end">
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+  <!-- 🕶 Overlay -->
+  <div id="overlay" class="overlay hidden"></div>
+
+  <!-- 📚 Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-hidden="true" role="dialog" aria-label="Sidebar Menu">
+  <div class="sidebar-header">
+    <strong class="text-gray-700" data-translate="home">Menu</strong>
+    <button id="close-btn" class="close-button" aria-label="Close menu">×</button>
+  </div>
+
+   <nav class="sidebar-nav">
+      <a class="nav-link" data-translate="home" href="Home.html">🏡 Home</a>
+
+      <div class="dropdown">
+        <button class="dropdown-btn" data-translate="products">
+          🛍️ Products <span class="arrow">▾</span>
+        </button>
+        <div class="dropdown-content">
+          <a class="dropdown-link" data-translate="bakerydessert" href="Product.html">🍰 Bakery & Dessert</a>
+          <a class="dropdown-link" data-translate="smoothieothers" href="Product2.html">🥤 Smoothies & Others</a>
+        </div>
+      </div>
+
+      <a class="nav-link" data-translate="cart" href="Cart.html" id="cart-menu">🛒 Cart <span id="cart-count">(0)</span></a>
+      <a class="nav-link hidden" data-translate="orderhistory" href="OrderHistory.html" id="order-history-link">📋 Order History</a>
+      <a class="nav-link" data-translate="delivery" href="Delivery.html">🚚 Delivery</a>
+      <a class="nav-link" data-translate="events" href="Event.html">📅 Events</a>
+      <a class="nav-link cursor-pointer" data-translate="login" id="login-btn">🔑 Login</a>
+      <a class="nav-link cursor-pointer hidden" data-translate="logout" id="logout-btn">🚪 Logout</a>
+    </nav>
+  </aside>
+</aside>
+<!-- 🔒 Login Modal -->
+<div id="login-modal" class="modal hidden">
+  <div class="modal-content">
+    <button id="close-login-modal" class="close-modal">×</button>
+    <h2 class="modal-title text-pink-500">🔑 Login</h2>
+
+    <div class="modal-body">
+      <label for="login-email" class="input-label">📧 Email</label>
+      <input id="login-email" type="email" class="modal-input" placeholder="example@email.com">
+
+      <label for="login-password" class="input-label">🔒 Password</label>
+      <input id="login-password" type="password" class="modal-input" placeholder="Enter your password">
+
+      <p id="reset-password-link" class="link-text">🔁 Forgot password?</p>
+
+      <button id="submit-login" class="modal-button bg-pink-500 hover:bg-pink-600">Login</button>
+
+      <div class="divider">or</div>
+
+     <button class="modal-button bg-white border border-gray-300 text-gray-700 flex items-center justify-center gap-2"
+      id="google-login-btn">
+      <img alt="Google" class="w-5 h-5"
+      src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" />
+      Login with Google
+                        </button>
+
+      <p class="text-sm mt-4 text-gray-600 text-center">
+        Don’t have an account?
+        <span id="openRegister" class="link-text text-pink-500">Register</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 📝 Register Modal -->
+<div id="register-modal" class="modal hidden">
+  <div class="modal-content">
+    <button id="close-register-modal" class="close-modal">×</button>
+    <h2 class="modal-title text-green-500">📝 Register</h2>
+
+    <div class="modal-body">
+      <label for="register-firstname" class="input-label">🧑 First Name</label>
+      <input id="register-firstname" type="text" class="modal-input" placeholder="First name">
+
+      <label for="register-lastname" class="input-label">👨‍👩‍👧 Last Name</label>
+      <input id="register-lastname" type="text" class="modal-input" placeholder="Last name">
+
+      <label for="register-username" class="input-label">👤 Username</label>
+      <input id="register-username" type="text" class="modal-input" placeholder="Unique username">
+
+      <label for="register-phone" class="input-label">📞 Phone</label>
+      <input id="register-phone" type="tel" class="modal-input" placeholder="0812345678">
+
+      <label for="register-email" class="input-label">📧 Email</label>
+      <input id="register-email" type="email" class="modal-input" placeholder="example@email.com">
+
+      <label for="register-password" class="input-label">🔒 Password</label>
+      <input id="register-password" type="password" class="modal-input" placeholder="Create password">
+
+      <button id="submit-register" class="modal-button bg-green-500 hover:bg-green-600">Register</button>
+
+      <p class="text-sm mt-4 text-gray-600 text-center">
+        Already have an account?
+        <span id="backToLogin" class="link-text text-green-500">Back to login</span>
+      </p>
+    </div>
+  </div>
+</div>
+  <!-- 🌸 Shop Philosophy -->
+  <section class="philosophy-section">
+    <h2 class="section-title" data-translate="philosophy_title"><span class="bouncy-icon">🌸</span> Our Philosophy</h2>
+    <p class="section-desc" data-translate="philosophy_desc">
+      At Le Poney, we believe that making sweets and drinks isn’t just about flavor 🍰 — it’s an art of joy shared with every customer ☕✨
+    </p>
+  </section>
+  <!-- 🧃 Smoothies of the Day -->
+  <section class="text-center smoothie-grid">
+    <h2 class="section-title text-cyan-600" data-translate="smoothie_title">🧃 Smoothies of the Day</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="day-box" data-translate="mon">📅 <strong>Mon:</strong> Passion Fruity 💛</div>
+      <div class="day-box" data-translate="tue">📅 <strong>Tue:</strong> Straw & Raspberry 🍓</div>
+      <div class="day-box" data-translate="wed">📅 <strong>Wed:</strong> Peach & Apricot 🍑</div>
+      <div class="day-box" data-translate="thu">📅 <strong>Thu:</strong> Kale 🥬</div>
+      <div class="day-box" data-translate="fri">📅 <strong>Fri:</strong> Passion Fruit 🧡</div>
+      <div class="day-box" data-translate="sat">📅 <strong>Sat:</strong> Berry Blast 🫐</div>
+      <div class="day-box" data-translate="sun">📅 <strong>Sun:</strong> Tropical Delight 🍍</div>
+    </div>
+  </section>
+  <!-- 🧭 Navigation Cards -->
+  <div class="activities">
+    <a class="nav-card" data-translate="dessert_card" href="Product.html">
+      <img class="nav-img" src="ChatGPT Image 14 มิ.ย. 2568 15_06_12.png" alt="Dessert Menu" />
+      <h3 class="nav-title text-pink-700">🍰 Dessert</h3>
+    </a>
+    <a class="nav-card" data-translate="smoothie_card" href="Product2.html">
+      <img class="nav-img" src="ChatGPT Image 14 มิ.ย. 2568 15_07_33.png" alt="Smoothie Menu" />
+      <h3 class="nav-title text-cyan-700">🥤 Smoothie</h3>
+    </a>
+    <a class="nav-card" data-translate="cart_card" href="Cart.html">
+      <img class="nav-img" src="ChatGPT Image 14 มิ.ย. 2568 15_36_48.png" alt="Shopping Cart" />
+      <h3 class="nav-title text-yellow-700">🛒 Cart</h3>
+    </a>
+    <a class="nav-card" data-translate="event_card" href="Event.html">
+      <img class="nav-img" src="ChatGPT Image 14 มิ.ย. 2568 15_38_09.png" alt="Special Events" />
+      <h3 class="nav-title text-indigo-700">📅 Special Events</h3>
+    </a>
+  </div>
+
+  <!-- 🦶 Footer -->
+  <footer class="footer">
+    <p class="footer-text" data-translate="footer_text">🍓 Thank you for visiting Le Poney — Come back soon for more sweet delights 💕</p>
+    <div class="footer-links">
+      <a class="footer-link" data-translate="all_menu" href="Product.html">All Menu</a>
+      <a class="footer-link" data-translate="delivery" href="Delivery.html">Delivery</a>
+      <a class="footer-link" data-translate="event" href="Event.html">Events</a>
+    </div>
+  </footer>
+
+  <!-- 🌐 Language Button -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+    <button id="lang-toggle" class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-blue-500 text-white text-2xl shadow-lg hover:scale-110 transition">🇺🇸</button>
+  </div>
+
+  <!-- 🔚 Scripts -->
+  <script src="script.js" type="module"></script>
+  <script src="firebase-auth-modal.js" type="module"></script>
+  <script src="lang-switcher.js"></script>
+  <script src="redirect-to-admin.js" type="module"></script>
+
+  <!-- ✅ Sidebar JS (แยกไฟล์) -->
+  <script src="Google.js" type="module"></script>
+  <script src="sidebar.js" type="module"></script>
+ <!-- วางก่อนปิด </body> -->
+<script src="auth-gate.js" type="module"></script>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>

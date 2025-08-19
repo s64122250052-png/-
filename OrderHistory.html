@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>My Profile</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- สไตล์ที่ปรับใหม่ให้สวยขึ้น -->
+  <link href="order-history.css" rel="stylesheet"/>
+
+  <!-- Firebase + Modal Auth -->
+  <script src="firebase.js" type="module"></script>
+  <script src="firebase-auth-modal.js" type="module"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="top-bar" id="top-bar">
+    <h1 class="top-bar-title logo-text">Le Poney</h1>
+    <div class="top-bar-buttons">
+      <button class="menu-button" id="menu-btn">☰</button>
+    </div>
+  </header>
+
+  <!-- Overlay & Sidebar -->
+  <div class="overlay hidden" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <strong class="text-gray-700">Menu</strong>
+      <button class="close-button" id="close-btn">×</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-link" data-translate="home" href="Home.html">🏡 Home</a>
+
+      <div class="dropdown">
+        <button class="dropdown-btn" data-translate="products">
+          🛍️ Products <span class="arrow">▾</span>
+        </button>
+        <div class="dropdown-content">
+          <a class="dropdown-link" data-translate="bakerydessert" href="Product.html">🍰 Bakery & Dessert</a>
+          <a class="dropdown-link" data-translate="smoothieothers" href="Product2.html">🥤 Smoothies & Others</a>
+        </div>
+      </div>
+
+      <a class="nav-link" data-translate="cart" href="Cart.html" id="cart-menu">🛒 Cart <span id="cart-count">(0)</span></a>
+      <a class="nav-link hidden" data-translate="orderhistory" href="OrderHistory.html" id="order-history-link">📋 Order History</a>
+      <a class="nav-link" data-translate="delivery" href="Delivery.html">🚚 Delivery</a>
+      <a class="nav-link" data-translate="events" href="Event.html">📅 Events</a>
+      <a class="nav-link cursor-pointer" data-translate="login" id="login-btn">🔑 Login</a>
+      <a class="nav-link cursor-pointer hidden" data-translate="logout" id="logout-btn">🚪 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Profile Card -->
+<!-- Profile Card -->
+<div class="profile-card w-full max-w-3xl mx-auto mt-16">
+  <h1 class="mb-2" data-translate="profile_info">👤 Your Profile Information</h1>
+  <p class="text-sm text-gray-500 mb-6">
+    Update your details below. Your email can’t be changed.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label class="block text-sm font-medium text-gray-700" for="profile-name" data-translate="full_name">Full Name</label>
+      <input class="input mt-1" id="profile-name" placeholder="Full name" type="text"/>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700" for="profile-username" data-translate="username">Username</label>
+      <input class="input mt-1" id="profile-username" placeholder="Username" type="text"/>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700" for="profile-email" data-translate="email">Email</label>
+      <input class="input mt-1" id="profile-email" placeholder="Email" type="email" disabled/>
+      <p class="text-xs text-gray-400 mt-1">Email is used for login & receipts.</p>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700" for="profile-phone" data-translate="phone">Phone Number</label>
+      <input class="input mt-1" id="profile-phone" placeholder="0812345678" type="tel"/>
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="block text-sm font-medium text-gray-700" for="profile-address" data-translate="address">Shipping Address</label>
+      <textarea class="input mt-1" id="profile-address" placeholder="House no., street, district, province, postcode" rows="3"></textarea>
+    </div>
+  </div>
+
+  <!-- Action row -->
+  <div class="flex flex-wrap items-center gap-3 mt-6">
+    <button class="btn btn-success" id="save-profile-btn" data-translate="save_profile">💾 Save Profile</button>
+    <button class="btn bg-white" id="reset-profile-btn">↺ Reset</button>
+  </div>
+</div>
+
+<!-- Order History Card -->
+<div class="orders-card w-full max-w-4xl mx-auto mt-10">
+  <h2 class="mb-2" data-translate="order_history">📦 Order History</h2>
+  <p class="text-sm text-gray-500 mb-6">Track your purchases and delivery status here.</p>
+
+  <!-- Latest Address -->
+  <div class="mb-6">
+    <h3 class="section-title mb-2" data-translate="latest_address">📍 Latest Shipping Address</h3>
+    <div class="bg-gray-50 p-4 rounded" id="address-info"></div>
+    <button class="btn btn-warn mt-2" id="edit-address-btn" data-translate="edit_address">✏️ Edit Address</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+    <div>
+      <label class="block text-sm font-semibold mb-1" for="filter-date" data-translate="select_date">📅 Select Date</label>
+      <input class="input" id="filter-date" type="date"/>
+    </div>
+
+    <div>
+      <label class="block text-sm font-semibold mb-1" for="filter-status">🧾 Status</label>
+      <select id="filter-status" class="input">
+        <option value="">All statuses</option>
+        <option value="paid">Paid</option>
+        <option value="pending">Pending</option>
+        <option value="canceled">Canceled</option>
+      </select>
+    </div>
+
+    <div class="flex gap-3">
+      <input id="filter-keyword" class="input w-full" placeholder="🔎 Search by order no. or item"/>
+      <button class="btn btn-brand whitespace-nowrap" id="search-btn" data-translate="search">Search</button>
+    </div>
+  </div>
+
+  <!-- Status legend -->
+
+
+  <!-- Orders List -->
+  <ul class="space-y-6" id="order-list">
+    <!-- Empty state (will be hidden once items render) -->
+    <li id="orders-empty" class="text-center text-gray-500 py-8 bg-white rounded-lg border border-gray-100">
+      No orders yet — let’s get something sweet 🍰
+    </li>
+  </ul>
+</div>
+
+
+  <!-- Fixed Language Toggle -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+    <button class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-blue-500 text-white text-2xl shadow-lg hover:scale-110 transition" id="lang-toggle">
+      🇺🇸
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="firebase-auth-modal.js" type="module"></script>
+  <script src="order-history.js" type="module"></script>
+  <script src="redirect-to-admin.js" type="module"></script>
+  <script src="profile.js" type="module"></script>
+  <script src="sidebar.js" type="module"></script>
+  <script src="lang-switcher.js"></script>
+</body>
+</html>

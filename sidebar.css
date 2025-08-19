@@ -1,0 +1,95 @@
+  /* ===============================
+    Sidebar & Navigation (Clean)
+  ================================ */
+
+  /* Overlay */
+  #overlay, .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.45);
+    z-index:150; opacity:0; pointer-events:none; transition:.22s ease;
+  }
+  #overlay.show, .overlay.show{ opacity:1; pointer-events:auto; }
+
+  /* Sidebar */
+  .sidebar{
+    position:fixed; top:0; right:0; height:100%;
+    width:300px; max-width:88vw; z-index:235;
+    background:#fff; border-left:1px solid #f3f4f6;
+    box-shadow:-2px 0 22px rgba(0,0,0,.08);
+    padding:1rem 1rem 1.25rem;
+    transform:translateX(100%); transition:transform .28s ease;
+    display:flex; flex-direction:column; gap:8px;
+    border-radius:2rem 0 0 2rem; overflow:auto;
+  }
+  .sidebar.show{ transform:translateX(0); }
+
+  /* Header */
+  .sidebar-header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 1rem .5rem; font-weight:700; color:#374151;
+  }
+  .sidebar-header .title{ font-weight:800; letter-spacing:.2px; }
+  .close-button{
+    font-size:1.5rem; color:#6b7280; background:none; border:none; cursor:pointer; transition:.2s;
+  }
+  .close-button:hover{ color:#ec4899; transform:rotate(90deg); }
+
+  /* Nav: 3 คอลัมน์ (ไอคอน | ข้อความ | จำนวน/ลูกศร) */
+  .sidebar-nav{ display:flex; flex-direction:column; gap:12px; padding:6px; }
+
+  .nav-link{
+    display:grid; grid-template-columns:26px 1fr auto;
+    align-items:center; column-gap:10px;
+    font-weight:700; color:#374151; text-decoration:none;
+    padding:12px 14px; border-radius:14px;
+    transition:background .2s, color .2s, transform .12s;
+  }
+  .nav-link:hover{ background:#fff5f8; color:#ec4899; }
+  .nav-link.is-active, .nav-link[aria-current="page"]{
+    background:#feeaf3; color:#ec4899;
+    border:1px solid #ffd9e9; box-shadow:0 6px 18px rgba(236,72,153,.18);
+  }
+  /* ซ่อนคอลัมน์ท้ายถ้าว่าง */
+  .nav-link > span:last-child:empty{ display:none; }
+  /* ข้อความไม่ตัดบรรทัด */
+  .nav-link > span:nth-child(2){ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* ป้ายจำนวนตะกร้า */
+  #cart-count{ justify-self:end; font-weight:800; color:#ec4899; }
+
+  /* Dropdown */
+  .dropdown{ position:relative; }
+  .dropdown-btn{
+    display:grid; grid-template-columns:26px 1fr 14px;
+    align-items:center; column-gap:10px;
+    width:100%; padding:12px 14px; border-radius:14px;
+    border:0; background:transparent; cursor:pointer;
+    font-weight:800; color:#374151; text-align:left;
+    transition:background .2s, color .2s;
+  }
+  .dropdown-btn:hover{ background:#fff5f8; color:#ec4899; }
+  .dropdown-btn .arrow{ justify-self:end; font-size:12px; color:#9ca3af; transition:transform .2s; }
+  .dropdown.open .dropdown-btn{
+    background:#feeaf3; color:#ec4899;
+    box-shadow:0 6px 18px rgba(236,72,153,.12);
+  }
+  .dropdown.open .dropdown-btn .arrow{ transform:rotate(180deg); }
+
+  .dropdown-content{
+    position:absolute; left:8px; right:8px; top:calc(100% + 8px); z-index:30;
+    display:none; background:#fff; border:1px solid #eef2f7;
+    border-radius:14px; box-shadow:0 14px 28px rgba(17,24,39,.12);
+    padding:6px 0;
+  }
+  .dropdown.open .dropdown-content{ display:block; animation:dd-pop .18s ease; }
+  .dropdown-link{
+    display:flex; align-items:center; gap:.55rem; padding:.6rem .9rem;
+    color:#374151; text-decoration:none; border-radius:10px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    transition:background .15s, color .15s;
+  }
+  .dropdown-link:hover{ background:#f8fafc; color:#111827; }
+
+  @keyframes dd-pop{ from{ transform:scaleY(.96); opacity:.85; } to{ transform:scaleY(1); opacity:1; } }
+
+  /* Responsive */
+  @media (max-width:768px){ .sidebar{ width:86vw; } }
+  @media (max-width:420px){ .sidebar{ width:260px; border-radius:1.25rem 0 0 1.25rem; } }
